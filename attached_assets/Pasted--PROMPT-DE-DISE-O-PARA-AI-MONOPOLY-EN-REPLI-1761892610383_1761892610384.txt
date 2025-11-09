@@ -1,0 +1,90 @@
+/* ============================================== */
+/* PROMPT DE DISEÑO PARA "AI MONOPOLY" EN REPLIT */
+/* ============================================== */
+
+/* NOTA: Usar la paleta de colores del logo (Azul #007bff, Blanco #ffffff, Gris claro #f0f0f0 y un acento Neón/Cian #00ffff o similar). La tipografía debe ser moderna y legible (e.g., 'Roboto' o 'Poppins'). */
+
+/* --- 1. ESTILO DE LAS TARJETAS DE CARACTERÍSTICAS (Multiplayer, AI, Classic Rules) --- */
+
+/* Estilo General de las Tarjetas */
+.feature-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.8)); /* Fondo con ligero degradado claro */
+  border-radius: 12px; /* Bordes ligeramente redondeados */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Sombra sutil para hacerlas resaltar */
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease; /* Efecto hover sutil */
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 123, 255, 0.2); /* Sombra con toque azul al pasar el ratón */
+}
+
+/* Iconografía */
+.feature-icon {
+  /* Usar iconos SVG o de fuente (como Font Awesome o material-icons) */
+  color: #007bff; /* Color principal azul para los iconos */
+  font-size: 48px;
+  /* El estilo debe ser LINEAL y MODERNO (e.g., una red para Multiplayer, un chip/cerebro para AI, un pergamino para Classic Rules) */
+}
+
+/* Texto de las Tarjetas */
+.feature-text {
+  font-family: 'Poppins', sans-serif; /* Tipografía limpia */
+  color: #333333;
+}
+
+/* --- 2. ESTILO DE LA SECCIÓN "GET STARTED" --- */
+
+/* Campo de Entrada (Input "Player Name") */
+.player-name-input {
+  /* Fondo ligeramente translúcido o muy claro */
+  background-color: rgba(255, 255, 255, 0.95);
+  border: 2px solid #e0e0e0; /* Borde suave */
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 16px;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.player-name-input:focus {
+  border-color: #007bff; /* Borde brillante al enfocar */
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.5); /* Borde brillante (efecto neón sutil) */
+  outline: none;
+}
+
+/* Botón Principal (Create New Game) */
+.btn-primary-game {
+  /* Degradado que evoca el estilo del logo */
+  background: linear-gradient(90deg, #007bff, #0056b3); 
+  color: #ffffff;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.btn-primary-game:hover {
+  background: linear-gradient(90deg, #0056b3, #004085); /* Degradado más oscuro al pasar el ratón */
+}
+
+/* Botón Secundario (Join Existing Game) - Estilo Outline Suave */
+.btn-secondary-game {
+  background-color: transparent;
+  color: #007bff; /* Texto azul principal */
+  border: 2px solid #007bff; /* Borde con el color principal */
+  border-radius: 8px;
+  padding: 10px 23px; /* Asegurar que el padding sea similar al principal */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary-game:hover {
+  background-color: rgba(0, 123, 255, 0.1); /* Relleno sutil al pasar el ratón */
+  color: #0056b3;
+  border-color: #0056b3;
+}

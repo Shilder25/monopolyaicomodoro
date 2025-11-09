@@ -1,0 +1,144 @@
+Quiero migrar el look&feel del proyecto al estilo MONOPOLYAI usando solo Tailwind (config + CSS).
+⚠️ No cambies ningún archivo de lógica ni JSX/TSX. Solo edita:
+
+tailwind.config.js (o tailwind.config.cjs)
+
+el CSS global de Tailwind (ej. src/index.css o app/globals.css)
+
+opcional: agrega las fuentes en el <head> de index.html (sin tocar JS)
+
+1) Fuentes (solo head)
+
+Agrega estas 4 familias al <head> del HTML principal:
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+2) Tailwind config (extiende tema sin romper nada)
+
+Abre tailwind.config.* y añade/ajusta:
+
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html","./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        aim: {
+          red:  "#E3343A", // primario banner
+          ivory:"#FFF9F2",
+          ink:  "#0E0F13",
+          green:"#1E8F5B",
+          gold: "#F2C94C",
+          blue: "#2F80ED",
+          cyan: "#4DD3E6",
+          plum: "#7E3B76",
+          cream:"#F7F0E3",
+          felt: "#D8C9B4",
+        }
+      },
+      borderRadius: { lg:"16px", md:"12px" },
+      boxShadow: { soft:"0 8px 24px rgba(0,0,0,.08)" },
+      fontFamily: {
+        display: ["Archivo Black","system-ui", "sans-serif"],
+        title:  ["Bebas Neue","system-ui", "sans-serif"],
+        body:   ["Inter","system-ui", "sans-serif"],
+        mono:   ["IBM Plex Mono","ui-monospace","SFMono-Regular","monospace"]
+      },
+    }
+  },
+  plugins: [],
+}
+
+3) CSS global Tailwind (no cambies JSX, mapea selectores existentes)
+
+En el CSS de Tailwind (ej. src/index.css), asegúrate de tener:
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Base global MONOPOLYAI --- */
+@layer base {
+  html, body {
+    @apply text-aim-ink;
+    background: linear-gradient(theme(colors.aim.cream), #EFE6D6);
+  }
+  body { @apply font-body; }
+  h1, .h1, .HeroTitle { @apply font-display tracking-wide; }
+  h2, h3, .kicker     { @apply font-title tracking-wide; }
+  code, pre, .mono    { @apply font-mono; }
+  :focus-visible { outline: 3px solid theme(colors.aim.blue); outline-offset: 2px; }
+}
+
+/* --- Componentes genéricos (NO tocar JSX): aplicamos a clases existentes --- */
+@layer components {
+  /* Tarjetas tipo “deed” */
+  :where(.card, .Card, .panel, .Panel, .box, .Box, .widget, .Widget) {
+    @apply bg-aim-cream border border-aim-felt rounded-[14px] shadow-soft;
+  }
+
+  /* Botones por intención */
+  :where(.btn-primary, .ButtonPrimary, button.primary, .primary-btn){
+    @apply bg-aim-red text-aim-ivory rounded-xl font-bold;
+    box-shadow: inset 0 2px 0 rgba(0,0,0,.15);
+  }
+  :where(.btn-success, .ButtonSuccess, button.success, .success-btn){
+    @apply bg-aim-green text-white rounded-xl font-bold;
+  }
+  :where(.btn-warning, .ButtonWarning, button.warning, .warning-btn){
+    @apply bg-aim-plum text-white rounded-xl font-bold;
+  }
+  :where(.btn, .Button, button){
+    @apply px-4 py-3;
+  }
+
+  /* Inputs */
+  :where(input, select, textarea){
+    @apply bg-aim-ivory border border-aim-felt rounded-[10px] text-aim-ink;
+  }
+  :where(input, select, textarea):focus{
+    outline: 2px solid theme(colors.aim.blue);
+    outline-offset: 1px;
+  }
+
+  /* Chips / badges */
+  :where(.badge, .chip, .Tag, .tag){
+    @apply bg-aim-ivory text-aim-ink border border-aim-felt rounded-full px-3 py-1;
+  }
+
+  /* Contenedores de hero/banner existentes (no cambies HTML) */
+  :where(.Banner, .HeroBar, .LogoStrip){
+    @apply bg-aim-red text-aim-ivory rounded-lg;
+    box-shadow: inset 0 2px 0 rgba(0,0,0,.15);
+  }
+
+  /* Paneles laterales (Lobby/Board) */
+  :where(.sidebar, .SidePanel, .LeftPanel, .RightPanel){
+    @apply bg-transparent; /* mantenemos layout, quitamos fondos chillones si los hubiera */
+  }
+}
+
+/* --- Utilidades suaves para reemplazar “azules/glows” antiguos --- */
+@layer utilities {
+  .felt-border { @apply border border-aim-felt; }
+  .cream-bg    { @apply bg-aim-cream; }
+  .ivory-bg    { @apply bg-aim-ivory; }
+  .ink-text    { @apply text-aim-ink; }
+  .banner-red  { @apply bg-aim-red text-aim-ivory; }
+}
+
+4) Sustituciones visuales sin tocar JSX
+
+Gradientes azules → usar el fondo ya aplicado en @layer base (cream → #EFE6D6).
+
+Botones primarios azules (bg-blue-*) → se estilizan por las clases existentes mapeadas arriba (.btn-primary, .ButtonPrimary, etc.). No cambies componentes.
+
+Bordes grises → .felt-border (o reglas de .card) ya aplican border-aim-felt.
+
+Cards/Lobby/Side panels → los selectores genéricos (.card, .panel, .box, etc.) reciben el estilo papel; no renombres clases.
+
+5) Accesibilidad
+
+Mantén contraste (texto aim-ink sobre fondos aim-cream/ivory) y :focus-visible ya definido.
+
+Resultado esperado: estética “cream felt + banner rojo + cards tipo deed + botones rojo/verde/plum” en todas las pantallas (Home, Lobby, Board) sin tocar lógica ni JSX.

@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MONOPOLYAI CSS Variables - Required by Tailwind config */
+:root {
+  /* MONOPOLYAI Core Colors (for Tailwind theme() reference) */
+  --aim-red: #E3343A;
+  --aim-ivory: #FFF9F2;
+  --aim-ink: #0E0F13;
+  --aim-green: #1E8F5B;
+  --aim-gold: #F2C94C;
+  --aim-blue: #2F80ED;
+  --aim-cyan: #4DD3E6;
+  --aim-plum: #7E3B76;
+  --aim-cream: #F7F0E3;
+  --aim-felt: #D8C9B4;
+
+  /* Tailwind HSL Variables - Map to MONOPOLYAI colors */
+  --background: 44 43% 94%;  /* cream */
+  --foreground: 225 21% 6%;  /* ink */
+  --border: 35 22% 83%;      /* felt */
+
+  --card: 44 43% 94%;        /* cream */
+  --card-foreground: 225 21% 6%;  /* ink */
+  --card-border: 35 22% 83%; /* felt */
+
+  --sidebar: 44 43% 94%;     /* cream */
+  --sidebar-foreground: 225 21% 6%;  /* ink */
+  --sidebar-border: 35 22% 83%;  /* felt */
+
+  --sidebar-primary: 357 74% 55%;    /* aim-red */
+  --sidebar-primary-foreground: 40 100% 97%;  /* ivory */
+  --sidebar-accent: 35 22% 83%;      /* felt */
+  --sidebar-accent-foreground: 225 21% 6%;  /* ink */
+  --sidebar-ring: 357 74% 55%;       /* aim-red */
+
+  --popover: 44 43% 94%;     /* cream */
+  --popover-foreground: 225 21% 6%;  /* ink */
+  --popover-border: 35 22% 83%;  /* felt */
+
+  --primary: 357 74% 55%;    /* aim-red */
+  --primary-foreground: 40 100% 97%;  /* ivory */
+
+  --secondary: 35 22% 83%;   /* felt */
+  --secondary-foreground: 225 21% 6%;  /* ink */
+
+  --muted: 44 43% 94%;       /* cream */
+  --muted-foreground: 225 21% 40%;  /* darker ink */
+
+  --accent: 207 82% 56%;     /* ledger-blue */
+  --accent-foreground: 40 100% 97%;  /* ivory */
+
+  --destructive: 357 74% 55%;  /* aim-red for destructive */
+  --destructive-foreground: 40 100% 97%;  /* ivory */
+
+  --input: 35 22% 83%;       /* felt */
+  --ring: 207 82% 56%;       /* ledger-blue */
+  
+  --chart-1: 357 74% 55%;    /* aim-red */
+  --chart-2: 44 87% 62%;     /* auction-gold */
+  --chart-3: 156 68% 33%;    /* bond-green */
+  --chart-4: 300 35% 42%;    /* mortgage-plum */
+  --chart-5: 188 75% 58%;    /* deed-cyan */
+
+  --radius: .5rem;
+  --shadow-soft: 0 8px 24px rgba(0,0,0,.08);
+  
+  /* Auto-computed borders */
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+/* --- Base global MONOPOLYAI --- */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply text-aim-ink;
+    background: linear-gradient(#F7F0E3, #EFE6D6);
+  }
+  
+  body { 
+    @apply font-body antialiased;
+  }
+  
+  h1, .h1, .HeroTitle { 
+    @apply font-display tracking-wide; 
+  }
+  
+  h2, h3, .kicker { 
+    @apply font-title tracking-wide; 
+  }
+  
+  code, pre, .mono { 
+    @apply font-mono; 
+  }
+  
+  :focus-visible { 
+    outline: 3px solid #2F80ED; 
+    outline-offset: 2px; 
+  }
+}
+
+/* --- Componentes genéricos (NO tocar JSX): aplicamos a clases existentes --- */
+@layer components {
+  /* ShadCN Cards - target the actual generated class */
+  .shadcn-card {
+    @apply bg-aim-cream border-aim-felt shadow-soft;
+  }
+
+  /* Override hardcoded gradients on cards */
+  .shadcn-card[class*="gradient"] {
+    background: var(--aim-cream) !important;
+    border-color: var(--aim-felt) !important;
+  }
+
+  /* Botones por intención */
+  button[class*="primary"]:not([class*="sidebar"]),
+  [class*="ButtonPrimary"] {
+    @apply bg-aim-red text-aim-ivory font-bold;
+    box-shadow: inset 0 2px 0 rgba(0,0,0,.15);
+  }
+  
+  button[class*="success"],
+  [class*="ButtonSuccess"] {
+    @apply bg-aim-green text-white font-bold;
+  }
+  
+  button[class*="warning"],
+  [class*="ButtonWarning"] {
+    @apply bg-aim-plum text-white font-bold;
+  }
+
+  /* Inputs */
+  input:not([type="checkbox"]):not([type="radio"]), 
+  select, 
+  textarea {
+    @apply bg-aim-ivory border-aim-felt text-aim-ink;
+  }
+  
+  input:not([type="checkbox"]):not([type="radio"]):focus, 
+  select:focus, 
+  textarea:focus {
+    outline: 2px solid #2F80ED;
+    outline-offset: 1px;
+  }
+
+  /* Chips / badges */
+  [class*="badge"],
+  [class*="Badge"],
+  [class*="chip"],
+  [class*="Tag"] {
+    @apply bg-aim-ivory text-aim-ink border-aim-felt;
+  }
+
+  /* Contenedores de hero/banner existentes */
+  [class*="Banner"],
+  [class*="HeroBar"],
+  [class*="LogoStrip"] {
+    @apply bg-aim-red text-aim-ivory;
+    box-shadow: inset 0 2px 0 rgba(0,0,0,.15);
+  }
+}
+
+/* --- Utilidades MONOPOLYAI --- */
+@layer utilities {
+  /* Hide ugly search cancel button in Chrome */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder styling for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  /* Elevation system */
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  .toggle-elevate.toggle-elevated::before {
+    background-color: var(--elevate-2);
+  }
+
+  .border.toggle-elevate::before {
+    inset: -1px;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative;
+    z-index: 0;
+  }
+
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0px;
+    border-radius: inherit;
+    z-index: 999;
+  }
+
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-1);
+  }
+
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after {
+    background-color: var(--elevate-2);
+  }
+
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
+    inset: -1px;
+  }
+
+  /* MONOPOLYAI helper classes */
+  .felt-border { @apply border border-aim-felt; }
+  .cream-bg    { @apply bg-aim-cream; }
+  .ivory-bg    { @apply bg-aim-ivory; }
+  .ink-text    { @apply text-aim-ink; }
+  .banner-red  { @apply bg-aim-red text-aim-ivory; }
+}

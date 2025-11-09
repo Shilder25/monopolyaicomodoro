@@ -1,0 +1,65 @@
+Rediseño de la Interfaz del Juego (Tablero y Paneles)
+Objetivo General: Crear una experiencia de juego visualmente inmersiva, donde el tablero sea el protagonista, y los paneles de información sean extensiones limpias y tecnológicas de la interfaz, todo sobre el fondo digital claro.
+
+1. Fondo General de la Página
+Diseño: Utilizar el mismo fondo "Tablero Digital Claro" con la rejilla isométrica tenue y los cubos flotantes que definimos para el Game Lobby. Esto garantiza una coherencia visual en toda la aplicación.
+
+2. El Tablero de Monopoly
+Idea: El tablero debe sentirse como una proyección digital interactiva, vibrante y clara, con un toque moderno pero reconocible.
+
+Diseño:
+
+Estilo: El tablero en sí podría tener un ligero efecto "glassmorphic" o "neumorphic" para darle profundidad.
+
+Colores de las Propiedades: Mantener los colores clásicos de Monopoly (marrón, azul claro, rosa, naranja, rojo, amarillo, verde, azul oscuro), pero quizás con tonos un poco más saturados y modernos, o degradados sutiles dentro de cada propiedad.
+
+Textura de Propiedades: En lugar de un color plano, cada propiedad podría tener una textura muy sutil de circuito o un patrón geométrico, apenas visible, que añade un toque tecnológico sin distraer.
+
+Nombres de Propiedades/Precios: Tipografía limpia y legible. Podrían tener un ligero brillo o sombra para destacar.
+
+Centro del Tablero ("MONOPOLY AI EDITION"): Este texto debería usar la tipografía del logo "AI Monopoly" o una muy similar, en un color vibrante (e.g., azul brillante o un rojo/magenta más intenso), para ser el punto focal. Podría tener un efecto de "glow" sutil.
+
+3. Paneles Laterales (Jugadores, AI Thoughts, Event Log, Actions)
+Idea: Estos paneles deben ser como "unidades de interfaz" flotantes, cohesivas con el estilo de las tarjetas del Game Lobby.
+
+Diseño:
+
+Fondo del Panel: Utilizar el mismo estilo de tarjetas blancas/grises muy claras con sombra suave que propusimos para el Game Lobby. Esto crea un espacio limpio y funcional para la información.
+
+Bordes: Un borde muy sutil en gris claro.
+
+Títulos de Sección (Players, AI Thoughts, Event Log, Actions): Tipografía limpia en azul oscuro (#333333) o un gris oscuro, quizás con un pequeño icono representativo (e.g., personas para "Players", cerebro/chip para "AI Thoughts", reloj para "Event Log").
+
+4. Panel de Jugadores (Izquierda Superior)
+Diseño:
+
+Avatares de Jugadores: Mantener los círculos de color con las iniciales (como "Daniel" en rojo), pero ahora, alrededor de la pieza seleccionada por cada jugador, se podría mostrar la pieza 3D isométrica (coche, barco, etc.) que creamos.
+
+Indicador de Turno: El jugador cuyo turno es actual podría tener un borde brillante o un "glow" animado alrededor de su panel, utilizando el degradado azul o el cian neón.
+
+Propiedades y Dinero: Información clara y legible, quizás el dinero en un color verde o dorado para destacar.
+
+5. Sección de Acciones (Izquierda Inferior)
+Idea: Los botones de acción deben ser claros, prominentes y alineados con el branding.
+
+Diseño:
+
+Botón "Roll Dice": Este es el botón de acción principal. Debe usar el degradado azul completo del logo, con un texto blanco y un icono de dado moderno. Podría tener un efecto de "bounce" o brillo al ser clicado.
+
+Botones "Buy" / "Pass" / "End Turn": Estos podrían ser botones secundarios con el estilo "outline" azul o gris claro que definimos, o botones planos que cambian de color al pasar el ratón.
+
+Icono de Dado Flotante: El icono de dado gris que actualmente está entre los paneles podría ser animado sutilmente, o ser un render 3D de un dado flotando.
+
+6. Paneles de Información (Derecha - "AI Thoughts", "Event Log", "Game Help")
+Diseño:
+
+"AI Thoughts": El área de texto podría tener un fondo muy ligeramente más oscuro que el panel general, y el texto de las IA en un color diferente (e.g., azul claro o cian) para distinguirlo. El título podría tener un icono de cerebro o chip.
+
+"Event Log": Área de texto con scroll, con marcas de tiempo claras y eventos en diferentes colores si es posible (e.g., verde para compra, rojo para pago).
+
+"Game Help": Botón o enlace con un icono de signo de interrogación estilizado.
+
+7. Iconografía y Tipografía
+Iconos: Utilizar una suite de iconos moderna, lineal o llena, consistente con el estilo del logo (e.g., iconos para dinero, propiedades, turnos, dado, etc.).
+
+Tipografía: Continuar usando 'Poppins' o 'Inter' para el texto general, y reservar la tipografía del logo para títulos muy importantes o el nombre "AI Monopoly".

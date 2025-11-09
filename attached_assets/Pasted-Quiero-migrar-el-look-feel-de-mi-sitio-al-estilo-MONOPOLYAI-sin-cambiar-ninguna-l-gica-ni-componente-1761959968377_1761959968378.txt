@@ -1,0 +1,138 @@
+Quiero migrar el look&feel de mi sitio al estilo MONOPOLYAI sin cambiar ninguna lógica ni componentes.
+Reglas clave:
+
+No modifiques archivos .js/.tsx/.py salvo para incluir fuentes en <head> si hace falta.
+
+Todos los cambios deben ser solo CSS (y si uso Tailwind, solo tokens/tema).
+
+Mantén clases y jerarquías existentes.
+
+1) Paleta y fuentes
+
+Usa estas variables (crea o edita el archivo global de estilos existente, por ejemplo src/index.css, styles.css o similar). Si no existe, créalo e impórtalo donde ya se importa el CSS global:
+
+:root{
+  --aim-red:#E3343A;        /* banner / primario */
+  --ivory:#FFF9F2;          /* texto en banner / fondos claros */
+  --ink:#0E0F13;            /* texto principal / outlines */
+
+  --bond-green:#1E8F5B;     /* éxito / “buy” */
+  --auction-gold:#F2C94C;   /* acentos / tokens */
+  --ledger-blue:#2F80ED;    /* enlaces / foco */
+  --deed-cyan:#4DD3E6;      /* utilidades */
+  --mortgage-plum:#7E3B76;  /* warning / mortgage */
+
+  --cream:#F7F0E3;          /* fondo papel */
+  --felt:#D8C9B4;           /* borde papel */
+
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-soft:0 8px 24px rgba(0,0,0,.08);
+}
+
+/* Fondo general “cream felt” (reemplaza gradientes azules actuales) */
+html,body{ background:linear-gradient(var(--cream), #EFE6D6); color:var(--ink); }
+
+/* Cartas tipo deed */
+.card, .Panel, .Box, .tile, .widget{
+  background:var(--cream) !important;
+  border:1px solid var(--felt) !important;
+  border-radius:14px !important;
+  box-shadow:var(--shadow-soft) !important;
+}
+
+/* Botones por intención (mapea clases existentes) */
+.btn-primary, .ButtonPrimary, button.primary{
+  background:var(--aim-red) !important; color:var(--ivory) !important; border-radius:12px;
+}
+.btn-success, .ButtonSuccess, button.success{
+  background:var(--bond-green) !important; color:#fff !important; border-radius:12px;
+}
+.btn-warning, .ButtonWarning, button.warning{
+  background:var(--mortgage-plum) !important; color:#fff !important; border-radius:12px;
+}
+
+/* Inputs */
+input, select, textarea{
+  background:var(--ivory); border:1px solid var(--felt); border-radius:10px; color:var(--ink);
+}
+input:focus, select:focus, textarea:focus{ outline:2px solid var(--ledger-blue); outline-offset:1px; }
+
+/* Banner rojo (aplícalo a tu contenedor de logo/hero si existe) */
+.Banner, .HeroTitle, .LogoStrip{
+  background:var(--aim-red) !important; color:var(--ivory) !important; border-radius:var(--radius-lg);
+  box-shadow: inset 0 2px 0 rgba(0,0,0,.15);
+}
+
+/* Chips / Badges */
+.badge, .chip, .Tag{
+  background:var(--ivory); color:var(--ink); border:1px solid var(--felt); border-radius:999px;
+}
+
+/* Links y estados de enfoque */
+a{ color:var(--ledger-blue); }
+:focus-visible{ outline:3px solid var(--ledger-blue); outline-offset:2px; }
+
+/* Tipografías sugeridas (no cambies clases, solo familias por defecto) */
+.h1, h1, .title, .HeroTitle{ font-family:"Archivo Black", system-ui !important; letter-spacing:.02em; }
+.h2, h3, .kicker{ font-family:"Bebas Neue", system-ui !important; letter-spacing:.02em; }
+body, p, .text{ font-family:"Inter", system-ui !important; }
+.mono, code, pre{ font-family:"IBM Plex Mono", monospace !important; }
+
+
+Si faltan fuentes, agrega SOLO estas líneas al <head> del HTML principal (sin tocar JS):
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+2) Find & Replace de colores (no toques lógica)
+
+Reemplaza gradientes/azules existentes por la base linear-gradient(var(--cream), #EFE6D6).
+
+Reemplaza botones azules (#2563eb, #3b82f6, etc.) por var(--aim-red) y texto var(--ivory).
+
+Bordes grises claros por var(--felt).
+
+Fondos blancos puros #fff (solo en tarjetas) por var(--cream) o var(--ivory) según contraste.
+
+3) Componentes concretos (sin tocar JSX)
+
+Home/Hero: aplica clase/selector del contenedor para que use .Banner solo como estilo de bloque (si el banner actual es una imagen, no lo elimines; el nuevo CSS solo le dará marco rojo si hay contenedor).
+
+Cards de “Multiplayer / AI Powered / Classic Rules”: asegúrate de que esas cajas reciban la regla .card sin renombrar clases (usa selectores existentes).
+
+Form “Get Started”: entradas y botones ya quedan estilizados por selectores globales.
+
+Lobby y Paneles laterales: aplica .card a los contenedores existentes (sin cambiar JSX; usa selectores de clase ya presentes como .panel, .sidebar, .box en el CSS).
+
+Tablero: no modifiques el canvas/lógica; si hay centro con texto, solo cambia color del texto a var(--aim-red) via CSS contextual.
+
+4) Accesibilidad mínima
+
+Verifica contraste ≥ 4.5:1 (Ink sobre Cream).
+
+Añade :focus-visible (ya incluido).
+
+5) Si el proyecto usa Tailwind (opcional, sin tocar componentes)
+
+No reescribas JSX. Solo extiende tema en tailwind.config.js:
+
+extend:{ colors:{ aim:{ red:'#E3343A', ivory:'#FFF9F2', ink:'#0E0F13', green:'#1E8F5B', gold:'#F2C94C', blue:'#2F80ED', cyan:'#4DD3E6', plum:'#7E3B76', cream:'#F7F0E3', felt:'#D8C9B4' } } }
+
+
+En el CSS de Tailwind agrega utilidades:
+
+.banner { @apply bg-aim-red text-aim-ivory rounded-[16px]; box-shadow: inset 0 2px 0 rgba(0,0,0,.15); }
+.card   { @apply bg-aim-cream border border-aim-felt rounded-[14px] shadow; }
+.btn-primary { @apply bg-aim-red text-aim-ivory rounded-xl font-bold; }
+.btn-success { @apply bg-aim-green text-white rounded-xl font-bold; }
+
+
+(No toques clases en el JSX; estas utilidades deben aplicarse con selectores existentes o @layer utilities y :where(.ButtonPrimary){@apply btn-primary} si ya hay clases).
+
+6) No cambiar nada de lógica
+
+No elimines imágenes, íconos ni componentes.
+
+No edites funciones, estados ni rutas.
+
+Objetivo final: La web debe verse con estética cream felt + banner rojo + tarjetas tipo deed + botones rojo/verde, manteniendo exactamente la misma estructura y comportamiento actual.
